@@ -1,0 +1,60 @@
+@import './styles/tailwind.css';
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* ── Sidebar Layout ─────────────────────────────────── */
+#sidebar-container {
+  position: fixed;
+  left: 0; top: 0; bottom: 0;
+  width: 240px;
+  z-index: 30;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease-out;
+}
+#sidebar-container.sidebar-open { transform: translateX(0); }
+
+#sidebar-overlay { display: none; }
+#sidebar-overlay.sidebar-open { display: block; }
+
+@media (min-width: 768px) {
+  #sidebar-container { transform: translateX(0); }
+  #sidebar-container.sidebar-hidden { transform: translateX(-100%); }
+  #main-container { margin-left: 240px; transition: margin-left 0.25s ease-out; }
+  #main-container.sidebar-hidden { margin-left: 0; }
+}
+
+/* ── Menu Items ─────────────────────────────────────── */
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: .875rem;
+  font-weight: 500;
+  color: #4B5563;
+  text-decoration: none;
+  transition: background-color .15s, color .15s;
+}
+.menu-item:hover { background-color: #EFF6FF; color: #2563EB; }
+.menu-item-active { background-color: #EFF6FF !important; color: #2563EB !important; font-weight: 600; }
+
+/* ── Filter Buttons ─────────────────────────────────── */
+.btn-filter {
+  padding: 5px 16px;
+  border-radius: 6px;
+  font-size: .875rem;
+  font-weight: 500;
+  border: 1px solid #D1D5DB;
+  background: #fff;
+  color: #374151;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.btn-filter:hover { background: #F3F4F6; }
+.btn-filter-active { background: #2563EB !important; color: #fff !important; border-color: #2563EB !important; }

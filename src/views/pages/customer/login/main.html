@@ -1,0 +1,39 @@
+<div class="min-h-screen bg-background flex items-center justify-center px-4">
+  <div class="w-full max-w-sm bg-surface rounded-2xl shadow-sm border border-gray-100 p-8">
+
+    <!-- Brand -->
+    <div class="text-center mb-8">
+      <div class="w-12 h-12 rounded-xl bg-green-600 text-white flex items-center justify-center mx-auto mb-3">
+        <span class="material-symbols-outlined">person</span>
+      </div>
+      <h1 class="text-xl font-bold text-text-primary">Customer Login</h1>
+      <p class="text-sm text-text-secondary mt-1">Sign in to your customer account</p>
+    </div>
+
+    <!-- Form -->
+    <div class="space-y-4">
+      <div>
+        <label class="label-login">Username</label>
+        <input type="text" dd-model="username" class="input-login" placeholder="Enter username" autocomplete="username" />
+        <p class="error-msg" dd-text="usernameError"></p>
+      </div>
+
+      <div>
+        <label class="label-login">Password</label>
+        <div class="relative">
+          <input type="password" id="password" dd-model="password" class="input-login pr-10" placeholder="Enter password" autocomplete="current-password" />
+          <button type="button" id="togglePasswordIcon" onclick="this.closest('div').querySelector('input').type === 'password' ? (this.closest('div').querySelector('input').type='text', this.textContent='🙈') : (this.closest('div').querySelector('input').type='password', this.textContent='👁')" class="absolute right-3 top-1/2 -translate-y-1/2 text-sm cursor-pointer">👁</button>
+        </div>
+        <p class="error-msg" dd-text="passwordError"></p>
+      </div>
+
+      <p class="error-msg text-center" dd-text="loginError"></p>
+      <p class="success-msg text-center" dd-text="loginSuccess"></p>
+
+      <button dd-click="login()" class="btn-login bg-green-600 hover:bg-green-700">
+        Sign In
+      </button>
+    </div>
+
+  </div>
+</div>

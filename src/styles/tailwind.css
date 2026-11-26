@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .input-login {
+    @apply w-full border border-gray-300 rounded-lg px-3 py-2.5 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-200 focus:border-blue-400 transition;
+  }
+
+  .btn-login {
+    @apply w-full text-white font-semibold py-3 px-4 rounded-lg transition-colors duration-200 text-sm tracking-wide cursor-pointer;
+  }
+
+  .label-login {
+    @apply block text-sm font-medium text-gray-600 mb-1;
+  }
+
+  .error-msg {
+    @apply text-red-500 text-xs mt-1 min-h-[1rem];
+  }
+
+  .success-msg {
+    @apply text-green-600 text-sm font-semibold;
+  }
+}

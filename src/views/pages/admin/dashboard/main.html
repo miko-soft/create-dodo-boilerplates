@@ -1,0 +1,28 @@
+<div class="min-h-screen bg-background">
+  <div id="sidebar-container" dd-view="#sidebar"></div>
+
+  <div id="main-container" class="flex flex-col min-h-screen">
+
+    <!-- Header -->
+    <header class="h-16 bg-surface border-b border-gray-200 flex items-center px-4 sm:px-6 shadow-sm sticky top-0 z-10 flex-shrink-0">
+      <button class="p-2 rounded-lg text-gray-500 hover:bg-gray-100 mr-3 transition-colors" onclick="toggleSidebar()" title="Toggle sidebar">
+        <span class="material-symbols-outlined">menu_open</span>
+      </button>
+      <h1 class="text-base font-bold text-text-primary">Dashboard</h1>
+    </header>
+
+    <!-- Content -->
+    <main class="flex-1 overflow-y-auto p-4 sm:p-6">
+      <div class="bg-surface rounded-xl shadow-sm border border-gray-100 p-8 text-center">
+        <div class="w-16 h-16 rounded-full bg-blue-100 flex items-center justify-center mx-auto mb-4">
+          <span class="material-symbols-outlined text-blue-600 text-3xl">dashboard</span>
+        </div>
+        <p class="text-xl font-bold text-gray-800 mb-2">Welcome to Admin Dashboard</p>
+        <p class="text-text-secondary text-sm">You are logged in as <strong dd-text="username"></strong></p>
+      </div>
+    </main>
+
+  </div>
+
+  <div id="sidebar-overlay" class="fixed inset-0 bg-black/50 z-20" onclick="toggleSidebar()"></div>
+</div>
